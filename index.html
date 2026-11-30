@@ -67,9 +67,9 @@
   <!-- Your writeup goes here -->
   <div class = "content-column">
   
-    <h1>Project Team #: Topic, COSI 116A F26</h1>
+    <h1>Project Team #5: The Hidden Cost of MBTA Delays, COSI 116A F26</h1>
     
-    <p><strong>Student One</strong>, <strong>Student Two</strong>, <strong>Student Three</strong></p>
+    <p><strong>Anjali Amin</strong>, <strong>Bhoomika Chopra</strong>, <strong>Briyant Boakye Frimpong</strong>, <strong>Jaile Estell</strong></p>
     
     <p>Project-long Course Project as part of COSI 116A: Information Visualization, taught by <a href="https://cs.brandeis.edu/~dylan/">Prof. Dylan Cashman</a>, <a href="https://cs.brandeis.edu/">Brandeis University</a>.</p>
     
@@ -81,7 +81,7 @@
     
     <h1>Visualization</h1>
     
-    <p><em>Include the interactive visualization as part of this page. Static example follows.</em></p>
+    <p>The interactive dashboard appears at the top of this page. Select a line with the buttons or by clicking a bar, drag across months in View B to filter the other views, and use Reset View to start over.</p>
     
   </div>
   
@@ -89,8 +89,6 @@
   <div class = "content-column">
 
     <h1>Demo Video</h1>
-    
-    <p><em>Embedded MP4 demo video using the HTML5 &lt;video&gt; tag. Put your video file in the <code>files</code> folder and update the file name below.</em></p>
     
     <video controls width="100%">
       <source src="files/demo.mp4" type="video/mp4">
@@ -100,34 +98,85 @@
 
     <h1>Visualization explanation</h1>
     
-    <p><em>Final visualization screenshots (PNG images), design justifications, UI walk-through, and linked presentation slides.</em></p>
+    <p><img src="images/dashboard.png" alt="Dashboard with the Red Line selected and 2023 brushed" style="display:block; width:100%; max-width:450px;"></p>
+    <p>Presentation slides: <a href="https://docs.google.com/presentation/d/1cAUFIBAMS0fYsFqqDIeRWiPwCmoRxxJQxhuN4l1_N4Y/edit?usp=sharing">Group 5 Presentation</a></p>
+    <h2>View A: Excess trip time by line</h2>
+    <p>The bar chart ranks the Red, Orange, and Blue Lines by passenger-weighted average excess trip time, the extra minutes a trip takes compared with the MBTA's benchmark. Bars are sorted so the worst line is on top, and each bar is split into two parts using the same line color: the dark part is excess in-train time and the lighter part is excess out-of-train (waiting) time. Clicking a bar selects that line across the dashboard, and the other bars fade for context. When a date range is brushed in View B, the bars recalculate for only those months by summing the weighted components and passenger counts before dividing, and a dashed outline marks each line's all-months total so users can compare the selected period with the overall average. Hovering a bar shows the exact total, the in-train and out-of-train split, total passenger hours lost, and the date range.</p>
+    <h2>View B: Monthly reliability</h2>
+    <p>The reliability timeline shows monthly average excess trip minutes for each subway line. Hover to compare exact monthly values, drag across the timeline to select inclusive months, and use the line controls or legend to highlight a line. The selected months recalculate the bars in View A and are shaded in View C.</p>
+
     <h2>View C: Ridership recovery</h2>
     <p>The ridership timeline uses three lines for the Red, Orange, and Blue subway lines. Position shows each month's average daily ridership as a percentage of the corresponding month in 2019; the dashed 100% line marks the 2019 ridership level. Selecting a line highlights that line and fades the other two. Selecting a date range shades both end months, and the tooltip identifies the month, line, and recovery percentage.</p>
 
-    <h2>View B: Monthly reliability</h2>
-    <p>The reliability timeline shows monthly average excess trip minutes for each subway line. Hover to compare exact monthly values, drag across the timeline to select inclusive months, and use the line controls or legend to highlight a line. The selected months update the daily-data summary in View A and are shaded in View C.</p>
 
     <h1>Data Analysis</h1>
     <p>We use excess trip time data to compare observed trip times with baseline trip times. To prepare the data, we aggregate estimated passenger counts and weighted trip, travel, and wait-time components by subway line and month. We calculate passenger-weighted excess minutes by subtracting the summed baseline component from the summed observed component and dividing by the total estimated passengers for the selected period.</p>
     <p>The excess-time data covers January 2022 through August 2026 for the Red, Orange, and Blue Lines. The monthly components can be regenerated from <code>data/delayData.csv</code> using <code>scripts/prepare_monthly_excess.py</code>. These values are passenger-weighted estimates relative to a baseline, not direct observations of every individual trip.</p>
 
-    <h2>View C ridership data</h2>
+    <h2>View C Ridership Data</h2>
     <p>For the ridership timeline, I used the line-level <code>mbtaMonthlyRidershipByModeLine.csv</code> source and kept only the Red, Orange, and Blue lines. The data is separated by weekday, Saturday, and Sunday daytypes. For each line and month, I summed <code>ridership_total</code> across those three daytypes and divided by the sum of <code>daycount</code> across the same three daytypes. I used that average daily ridership for both years and divided the current month's value by the 2019 value for the same calendar month, then multiplied by 100. The script converts the source month to the first day of the month and writes <code>ridershipRecovery.csv</code>.</p>
     <p>This method uses observed ridership totals and day counts rather than the source's <code>ridership_average</code> column or the NTD ridership file. A same-calendar-month 2019 comparison is intended to reduce seasonal differences. The displayed percentage is rounded for readability, and any month without a usable 2019 baseline or complete daytype coverage is not estimated.</p>
 
     <h1>Task Analysis</h1>
 
-    <p><em>Summary of task table.</em></p>
+    <p>Our intended users are transit advocates, planners, and riders who want to understand where MBTA subway service falls short and whether it's improving. We ranked our tasks by what matters most to them:</p>
 
-    <p><em>Expectation: Clearly describes domain tasks, processes, goals and abstract tasks for domain problems.</em></p>
+    <ol>
+      <li><strong>Identify which lines have the worst and best reliability.</strong> Users need to find the line that costs riders the most time. This is an <em>identify</em> task with an <em>explore</em> search and a <em>discover</em> goal, and View A supports it by sorting lines from worst to best excess trip time.</li>
+      <li><strong>Compare reliability across months from 2022 to 2026.</strong> Users want to know when delays were worst and whether they've improved. This is a <em>compare</em> task with a <em>browse</em> search. View B shows monthly trends, and brushing a range lets users compare that period with the overall average in View A.</li>
+      <li><strong>Understand what kind of delay riders experience.</strong> Users want to know whether extra time comes from slow trains or long waits. View A splits each bar into in-train and out-of-train excess time, and the tooltip gives exact values.</li>
+      <li><strong>Examine how ridership changed alongside reliability.</strong> Users want to see whether riders returned as service improved. This is a <em>compare</em> task, and View C shows monthly ridership relative to 2019 for the same months selected in View B.</li>
+    </ol>
+
+    <p>Selecting a line in any view highlights it across all three charts, so users can follow one line through every task. The Reset View button returns the dashboard to its default state.</p>
 
     <h1>Design Process</h1>
-    
-    <p><em>Sketches and design choices to justify final visualization.</em></p>
 
-    <p><em>Expectation: Evidence of iterative improvement.
-    Logical discussion of design choices grounded in theory from course.
-    Discusses feedback from usability testing.</em></p>
+    <h2>Narrowing the question</h2>
+    <p>We started with a broader question comparing transit ridership recovery in Boston and New York City using National Transit Database data. While exploring that data in Tableau, we realized ridership alone couldn't answer the tasks our users cared about most: which lines are least reliable and when delays were worst. When we found the MBTA's excess trip time dataset, which measures how many minutes longer trips take than the MBTA's own benchmark, we narrowed our focus to subway reliability on the Red, Orange, and Blue Lines and kept ridership as supporting context. That change is why our final question asks which lines lose riders the most time, when it was worst, and whether riders came back as service improved.</p>
+
+    <h2>Preliminary sketches</h2>
+    <p>Each team member sketched three ideas by hand. We voted on favorites and combined the strongest parts of three of them into one design.</p>
+
+    <figure>
+      <img src="images/sketch-briyant.jpg" alt="Hand sketch of a linked dashboard with sorted bars, a monthly timeline with a brush, and a ridership chart" style="display:block; width:100%; max-width:450px;">
+      <figcaption>Briyant's linked reliability dashboard: sorted bars for comparing lines, a brushable monthly timeline, and a ridership chart that shades the same months.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/sketch-bhoomika.jpg" alt="Hand sketch of stacked bars splitting waiting and in-vehicle time, with a line chart of the selected line over time" style="display:block; width:100%; max-width:450px;">
+      <figcaption>Bhoomika's breakdown view: each line's excess time split into waiting and in-vehicle time, with clicking a line updating a linked timeline.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/sketch-jaile.jpg" alt="Hand sketch of a ridership timeline with a COVID-19 band, a selected month marker, and a detail chart" style="display:block; width:100%; max-width:450px;">
+      <figcaption>Jaile's ridership timeline: ridership over time with a COVID-19 context band, a selected-month marker, and details on demand.</figcaption>
+    </figure>
+
+    <p>From Briyant's sketch, we kept the sorted bar chart, the brushable timeline, and the idea that brushing should filter the bars and shade the ridership chart. From Bhoomika's sketch, we kept splitting excess time into waiting and in-train time, and selecting a line to update the linked views. From Jaile's sketch, we kept a ridership timeline that gives context for the reliability data, with a reference to pre-pandemic levels and exact values on hover. We dropped the mode filter for buses and ferries because the excess trip time data only covers the three heavy rail lines.</p>
+
+    <h2>Design choices</h2>
+    <ul>
+      <li><strong>Position and length for the main comparisons.</strong> Position and length on a common scale are the most accurate channels for quantitative data, so we used a sorted bar chart for comparing lines and line charts for change over time. Sorting the bars from worst to best supports our top task of identifying the least reliable line.</li>
+      <li><strong>Hue for line identity, lightness for the split.</strong> Each subway line keeps its own MBTA color in every view, so color always means the same thing. Bhoomika's sketch used two different hues for waiting and in-vehicle time, but that would have competed with line identity. Instead, each bar uses a dark shade of its line's color for in-train time and a lighter shade for out-of-train time.</li>
+      <li><strong>Overview first, then filter, then details on demand.</strong> The dashboard opens with all lines and all months. Users can then filter by selecting a line or brushing a time range, and hover for exact values. This follows Shneiderman's visual information-seeking mantra.</li>
+      <li><strong>Linked views with brushing and linking.</strong> Selecting a line highlights it in every view and fades the others, which keeps context. Brushing months in View B recalculates View A for those months and shades the same period in View C, so users can compare reliability and ridership for the same time.</li>
+      <li><strong>Fair comparisons in the data.</strong> We calculate passenger-weighted averages by summing components and passengers before dividing, instead of averaging monthly averages, so busy months count more. Ridership is shown as a percent of the same month in 2019 so seasonal patterns don't distort the comparison.</li>
+      <li><strong>Reference lines.</strong> A dashed zero-minute line in View B marks the MBTA benchmark, and a dashed 100% line in View C marks 2019 ridership, so users can judge values against a meaningful baseline.</li>
+    </ul>
+
+    <h2>Iterating on the final sketch</h2>
+    <p>Our first digital sketch fit all three views and an interaction key onto one crowded screen, and it included a heatmap of delays by service period. We removed the heatmap to keep the design focused on our ranked tasks, switched View A from a plain bar chart to a stacked bar chart so it could show the in-train and out-of-train split, and lined up Views B and C on the same monthly time axis so a brushed period sits directly above the matching ridership months. We also split the sketch into a storyboard showing the dashboard before and after each interaction.</p>
+
+    <h2>Feedback and how we responded</h2>
+    <p>Three classmate teams reviewed our final sketch using the ICE-T rubric. Our lowest scores were for showing multiple perspectives, showing relationships between variables, and letting users reorganize the view. Reviewers also left specific comments, and we changed the design in response:</p>
+    <ul>
+      <li><strong>"Graph C may be misleading because it doesn't show a clear trend."</strong> Our sketch used placeholder ridership values. We rebuilt View C with real monthly ridership for each line, calculated as a percent of the same month in 2019, and added a dashed 2019 reference line.</li>
+      <li><strong>"Graph B has attributes in the keys that aren't displayed."</strong> One shared key listed encodings from every view. We moved each legend into its own view and only listed what that view actually shows.</li>
+      <li><strong>Requests to zoom into time periods and label spikes and drops.</strong> Brushing in View B now lets users select any range of months, and View A recalculates for that range with dashed outlines showing each line's all-months total, so users can see whether a period was better or worse than usual.</li>
+      <li><strong>Low scores for relationships and multiple perspectives.</strong> Line selection now works from both the buttons and the bars and updates all three views, and the stacked bars show what kind of delay riders experience, not just how much.</li>
+    </ul>
+    <p>As we built the dashboard, we tested the views together after each integration step, checking that line selection, brushing, Reset View, and tooltips worked across all three charts. That testing caught problems such as charts that didn't respond to the shared selection and tooltips that ran off the edge of the card. One reviewer suggestion we haven't built yet is annotating major service disruptions on the timeline, which we list as future work.</p>
 
 
     <h1>Conclusion</h1>
@@ -138,14 +187,13 @@
     
     <h1>Acknowledgments</h1>
 
-    <p>Our data comes from the <a href="https://mbta-massdot.opendata.arcgis.com/">MBTA Open Data Portal</a>. We used the <a href="https://github.com/COSI116A-Brandeis-Infovis/COSI-116A-Final-Project-Template">COSI 116A final project template</a> as the starting point for the website and GitHub Copilot to assist with development.</p>
+    <p>Our data comes from the <a href="https://mbta-massdot.opendata.arcgis.com/">MBTA Open Data Portal</a>. We used the <a href="https://github.com/COSI116A-Brandeis-Infovis/COSI-116A-Final-Project-Template">COSI 116A final project template</a> as the starting point for the website and GitHub Copilot to assist with development. Claude (Anthropic) was used to help write, debug, and test the dashboard code.</p>
     
     <ul>
       <li><a href="https://d3js.org/">D3: Data-Driven Documents</a> by Mike Bostock.</li>
       <li><a href="https://mbta-massdot.opendata.arcgis.com/datasets/mbta-heavy-rail-excess-trip-time/about">MBTA Heavy Rail Excess Trip Time</a> dataset.</li>
       <li><a href="https://mbta-massdot.opendata.arcgis.com/datasets/2048258a18354256a650d41f8fe4532c_0/about">MBTA Monthly Ridership By Mode and Line</a> dataset.</li>
     </ul>
-    <p><em>Team review: confirm the source links match the downloaded files and credit any other external materials or AI tools used.</em></p>
     
   </div>
   
