@@ -1,3 +1,9 @@
+:root {
+  --red-line: #da291c;
+  --orange-line: #ed8b00;
+  --blue-line: #003da5;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -146,11 +152,34 @@ button:focus-visible {
   line-height: 1.35;
 }
 
-.chart-card-a {
+.column-a {
   grid-column: 1;
   grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
+.findings-card {
+  flex: 1;
+}
+
+.findings-card ul,
+.findings-card ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.findings-card li {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.findings-card h3 {
+  margin: 20px 0 10px;
+  font-size: 1.05rem;
+}
 .chart-card-b {
   grid-column: 2;
   grid-row: 1;
@@ -195,6 +224,11 @@ button:focus-visible {
   .dashboard-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
+  }
+
+  .column-a {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .chart-card-a,

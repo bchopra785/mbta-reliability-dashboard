@@ -69,6 +69,8 @@
 
 #ridership-chart .ridership-hover-dot {
   pointer-events: none;
+  stroke: #fff;
+  stroke-width: 1.5;
 }
 
 #ridership-chart .reference-line {

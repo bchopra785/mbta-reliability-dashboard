@@ -43,9 +43,28 @@
     <p class="integration-notice" role="status" aria-live="polite">Chart linking is in progress; these controls currently update the shared selection only.</p>
 
     <section class="dashboard-grid" aria-label="Dashboard visualizations">
-      <article class="chart-card chart-card-a">
-        <div id="bar-chart" class="chart-container" aria-label="Excess trip time by subway line"></div>
-      </article>
+      <div class="column-a">
+        <article class="chart-card chart-card-a">
+          <div id="bar-chart" class="chart-container" aria-label="Excess trip time by subway line"></div>
+        </article>
+
+        <article class="chart-card findings-card">
+          <h2>Key findings</h2>
+          <ul>
+            <li><strong>The Red Line costs riders the most time:</strong> 5.55 extra minutes per trip, and about 3.4 of those are spent on the train, not waiting.</li>
+            <li><strong>Delays peaked in 2023,</strong> when the Red Line averaged 10.49 extra minutes. Brush 2023 in View B to see it.</li>
+            <li><strong>Service improved sharply by 2025,</strong> and ridership climbed over the same period. Orange Line ridership rose from 49% of 2019 levels in 2022 to 74% in 2026.</li>
+            <li><strong>These are patterns, not causes.</strong> The data shows reliability and ridership moved together, not that one caused the other.</li>
+          </ul> 
+          <h3>How to explore</h3>
+          <ol>
+            <li>Click a line button or a bar to highlight that line in every view.</li>
+            <li>Drag across months in View B to recalculate View A and shade View C.</li>
+            <li>Hover over any bar, line, or point for exact values.</li>
+            <li>Click Reset View to start over.</li>
+          </ol>
+        </article>
+      </div>
 
       <article class="chart-card chart-card-b">
         <h2>View B: How has excess trip time changed over time?</h2>
@@ -67,7 +86,7 @@
   <!-- Your writeup goes here -->
   <div class = "content-column">
   
-    <h1>Project Team #5: The Hidden Cost of MBTA Delays, COSI 116A F26</h1>
+    <h1>Project Team 5: The Hidden Cost of MBTA Delays, COSI 116A F26</h1>
     
     <p><strong>Anjali Amin</strong>, <strong>Bhoomika Chopra</strong>, <strong>Briyant Boakye Frimpong</strong>, <strong>Jaile Estell</strong></p>
     
@@ -76,7 +95,9 @@
     
     <h1>Motivation</h1>
     
-    <p>Many riders depend on the MBTA subway to reach work, school, and other destinations. Delays can add time to a trip, but their effects may differ by line and change over time. Our dashboard helps riders and transportation stakeholders compare excess trip time across the Red, Orange, and Blue Lines and explore how ridership has changed alongside reliability.</p>
+    <p>Many Boston riders depend on the MBTA subway to get to work, school, and appointments, and a slow train costs them time they can't plan around. In 2023, the MBTA placed speed restrictions across much of the subway system because of track problems, and riders on some lines spent noticeably longer on every trip. Delays like these are easy to feel but hard to compare. A rider on the Red Line can tell their trip was slow, but not whether the Orange Line was worse, whether the extra time came from slow trains or long waits on the platform, or whether service has actually improved since.</p>
+    <p>The MBTA publishes data that can answer these questions. Its excess trip time dataset estimates how many minutes longer trips took than the MBTA's own benchmark, weighted by how many passengers were affected, and its ridership data shows how many people use each line every month. These datasets are published separately, though, and comparing them takes work most riders and advocates won't do.</p>
+    <p>Our dashboard brings them together. Users can compare passenger-weighted excess trip time across the Red, Orange, and Blue Lines, see whether that time comes from slow trains or waiting, track how reliability changed month by month from 2022 to 2026, and see how ridership recovered relative to 2019 over the same months. Our goal is to help riders, transit advocates, and planners see where service falls short and whether it's getting better.</p>
 
     
     <h1>Visualization</h1>
@@ -90,7 +111,7 @@
 
     <h1>Demo Video</h1>
     
-    <video controls width="100%">
+      <video controls style="display:block; width:100%; max-width:640px;">
       <source src="files/demo.mp4" type="video/mp4">
       <p>Your browser doesn't support HTML5 video. Here is
        a <a href="files/demo.mp4">link to the video</a> instead.</p>
@@ -99,7 +120,7 @@
     <h1>Visualization explanation</h1>
     
     <p><img src="images/dashboard.png" alt="Dashboard with the Red Line selected and 2023 brushed" style="display:block; width:100%; max-width:450px;"></p>
-    <p>Presentation slides: <a href="https://docs.google.com/presentation/d/1E2D65aeCm5YygIjeKrhhAzv-OiSYIhQttG27cY-9OPM/edit?slide=id.h78cfe63347115320_14_186#slide=id.h78cfe63347115320_14_186">Group 5 Presentation</a></p>
+    <p>Presentation slides: <a href="https://docs.google.com/presentation/d/1E2D65aeCm5YygIjeKrhhAzv-OiSYIhQttG27cY-9OPM/edit">Group 5 Presentation</a></p>
     <h2>View A: Excess trip time by line</h2>
     <p>The bar chart ranks the Red, Orange, and Blue Lines by passenger-weighted average excess trip time, the extra minutes a trip takes compared with the MBTA's benchmark. Bars are sorted so the worst line is on top, and each bar is split into two parts using the same line color: the dark part is excess in-train time and the lighter part is excess out-of-train (waiting) time. Clicking a bar selects that line across the dashboard, and the other bars fade for context. When a date range is brushed in View B, the bars recalculate for only those months by summing the weighted components and passenger counts before dividing, and a dashed outline marks each line's all-months total so users can compare the selected period with the overall average. Hovering a bar shows the exact total, the in-train and out-of-train split, total passenger hours lost, and the date range.</p>
     <h2>View B: Monthly reliability</h2>
@@ -111,10 +132,10 @@
 
     <h1>Data Analysis</h1>
     <p>We use excess trip time data to compare observed trip times with baseline trip times. To prepare the data, we aggregate estimated passenger counts and weighted trip, travel, and wait-time components by subway line and month. We calculate passenger-weighted excess minutes by subtracting the summed baseline component from the summed observed component and dividing by the total estimated passengers for the selected period.</p>
-    <p>The excess-time data covers January 2022 through August 2026 for the Red, Orange, and Blue Lines. The monthly components can be regenerated from <code>data/delayData.csv</code> using <code>scripts/prepare_monthly_excess.py</code>. These values are passenger-weighted estimates relative to a baseline, not direct observations of every individual trip.</p>
+    <p>The excess-time data covers January 2022 through August 2026 for the Red, Orange, and Blue Lines. The monthly components and View B's monthly excess minutes can both be regenerated from <code>data/delayData.csv</code> using <code>scripts/prepare_monthly_excess.py</code>. These values are passenger-weighted estimates relative to a baseline, not direct observations of every individual trip.</p>
 
     <h2>View C Ridership Data</h2>
-    <p>For the ridership timeline, I used the line-level <code>mbtaMonthlyRidershipByModeLine.csv</code> source and kept only the Red, Orange, and Blue lines. The data is separated by weekday, Saturday, and Sunday daytypes. For each line and month, I summed <code>ridership_total</code> across those three daytypes and divided by the sum of <code>daycount</code> across the same three daytypes. I used that average daily ridership for both years and divided the current month's value by the 2019 value for the same calendar month, then multiplied by 100. The script converts the source month to the first day of the month and writes <code>ridershipRecovery.csv</code>.</p>
+    <p>For the ridership timeline, we used the line-level <code>mbtaMonthlyRidershipByModeLine.csv</code> source and kept only the Red, Orange, and Blue lines. The data is separated by weekday, Saturday, and Sunday daytypes. For each line and month, we summed <code>ridership_total</code> across those three daytypes and divided by the sum of <code>daycount</code> across the same three daytypes. We used that average daily ridership for both years and divided the current month's value by the 2019 value for the same calendar month, then multiplied by 100. The script <code>scripts/prepare_ridership_recovery.py</code> converts the source month to the first day of the month and writes <code>data/ridershipRecovery.csv</code>.</p>
     <p>This method uses observed ridership totals and day counts rather than the source's <code>ridership_average</code> column or the NTD ridership file. A same-calendar-month 2019 comparison is intended to reduce seasonal differences. The displayed percentage is rounded for readability, and any month without a usable 2019 baseline or complete daytype coverage is not estimated.</p>
 
     <h1>Task Analysis</h1>
@@ -181,9 +202,9 @@
 
     <h1>Conclusion</h1>
 
-    <p>This dashboard helps users compare excess trip time across subway lines, explore monthly reliability changes, and examine ridership relative to 2019. The shared line selection and monthly date brush connect the views so users can focus on a line and period while retaining context across the dashboard.</p>
-    <p>Across the full excess-time dataset, the Red Line has the highest passenger-weighted average excess trip time of the three lines, followed by the Orange and Blue Lines. These comparisons describe patterns in the available data; they do not establish that reliability changes caused ridership changes. Future work could incorporate additional context about service disruptions and examine other MBTA services.</p>
-
+    <p>We built a dashboard of three linked D3 views that answers three questions about the MBTA subway: which lines lose riders the most time, when it was worst, and whether riders came back as service improved. View A ranks the lines by passenger-weighted excess trip time and splits it into in-train and waiting time, View B shows how that time changed each month, and View C shows ridership as a percent of the same month in 2019. Selecting a line or brushing a range of months updates every view, so users can focus on one line and one period without losing context.</p>
+    <p>The data shows a few clear patterns. From January 2022 to August 2026, the Red Line averaged 5.55 extra minutes per trip, compared with 2.96 on the Orange Line and 2.12 on the Blue Line, and most of the Red Line's excess came from time on the train rather than waiting. Delays peaked in 2023, when the Red Line averaged 10.49 extra minutes, and dropped sharply by 2025. Ridership rose over the same period. These comparisons describe patterns in the available data; they don't show that better service caused riders to return.</p>
+    <p>There's more we'd like to add. Future work could annotate major service disruptions, such as the 2022 Orange Line shutdown and the 2023 speed restrictions, directly on the timeline, expand the dashboard to the Green Line and buses, and let users compare weekday and weekend ridership.</p>
     
     <h1>Acknowledgments</h1>
 

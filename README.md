@@ -2,80 +2,69 @@
 
 Live website: https://bchopra785.github.io/mbta-reliability-dashboard/
 
-Team 5's COSI 116A dashboard explores MBTA subway reliability and ridership
-recovery using three linked D3 visualizations. The repository is
-https://github.com/bchopra785/mbta-reliability-dashboard.
+Project Team 5 for COSI 116A Fall 2026 (Prof. Dylan Cashman, Brandeis University):
+Anjali Amin, Bhoomika Chopra, Briyant Boakye Frimpong, and Jaile Estell.
 
-## Hosting Your Project
+The dashboard uses three linked D3 views to explore MBTA subway reliability and
+ridership recovery on the Red, Orange, and Blue Lines from January 2022 to
+August 2026:
 
-Your project is a static website: `index.html` plus the files it loads. At the end of the semester, if you would like your project hosted publicly, let the instructor know and we will upload it to a Brandeis COSI web address.
+* **View A** ranks the lines by passenger-weighted excess trip time and splits
+  each bar into in-train and out-of-train (waiting) time.
+* **View B** shows monthly excess trip time for each line.
+* **View C** shows monthly ridership as a percent of the same month in 2019.
 
-## Setup
+## Running the dashboard locally
 
-**Under no circumstances should you be editing files via the GitHub user interface.** Do all your edits locally after cloning the repository.
+1. Clone the repository and open a terminal in the project folder.
+1. Start a local web server (the charts load CSV files, so opening
+   `index.html` directly from disk won't work):
+    * `python3 -m http.server 8000` (or `python -m http.server 8000` / `py -m http.server 8000`)
+1. Open http://localhost:8000 in Chrome or Firefox.
 
-1. Clone this repository to your local machine. E.g., in your terminal / command prompt `CD` to where you want this the folder for this activity to be. Then run `git clone <YOUR_REPO_URL>`
+If port 8000 is already in use, pick another port, such as 8001.
 
-1. `CD` or open a terminal / command prompt window into the cloned folder.
+## Using the dashboard
 
-1. Start a simple python webserver. E.g., one of these commands:
-    * `python -m http.server 8000`
-    * `python3 -m http.server 8000`
-    * `py -m http.server 8000`
-    If you are using Python 2 you will need to use `python -m SimpleHTTPServer 8000` instead, but please switch to Python 3 as [Python 2 was sunset on 2020.01.01](https://www.python.org/doc/sunset-python-2/).
+* **Select a line** with the buttons at the top or by clicking a bar in View A.
+  The line is highlighted in every view and the others fade.
+* **Select a date range** by dragging across months in View B. View A
+  recalculates for those months, dashed outlines show each line's all-months
+  total, and View C shades the same months.
+* **Hover** over any bar, line, or point for exact values.
+* **Reset View** clears the selected line and date range.
 
-1. Wait for the output: `Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/)`
+## Regenerating the data
 
-1. Now open your web browser (Firefox or Chrome) and navigate to the URL: http://localhost:8000
+The data comes from the MBTA Open Data Portal. Both scripts use only the Python
+standard library. Run them from the project root:
 
-## Root Files
-* `README.md` is this explanatory file for the repo.
+```sh
+python3 scripts/prepare_monthly_excess.py
+python3 scripts/prepare_ridership_recovery.py
+```
 
-* `index.html` contains the main dashboard content.
+* `prepare_monthly_excess.py` reads `data/delayData.csv` (MBTA Heavy Rail Excess
+  Trip Time) and writes `data/monthlyExcessComponents.csv` (View A) and
+  `data/monthlyExcessTripTime.csv` (View B).
+* `prepare_ridership_recovery.py` reads
+  `data/mbtaMonthlyRidershipByModeLine.csv` (MBTA Monthly Ridership By Mode and
+  Line) and writes `data/ridershipRecovery.csv` (View C).
 
-* `css/style.css` contains the shared dashboard CSS.
+See `data/README.md` for how each file is calculated.
 
-* `LICENSE` is your source code license.
+## Repository layout
 
-## Folders
-Each folder has an explanatory `README.md` file
-
-* `data` is where you will put your data files.
-
-* `favicons` contains the favicons for the course projects. You shouldn't change anything here.
-
-* `files` will contain your slides (PDF) and video (MP4).
-
-* `images` will contain your screenshots, diagrams, and photos.
-
-* `css` contains shared dashboard styles and individual chart stylesheets.
-
-* `js` contains `dashboard.js` for shared selections, plus `barchart.js`,
-  `reliability.js`, and `ridership.js` for the three visualizations.
-
-* `scripts` contains data-preparation scripts. See `data/README.md` for the
-  monthly excess-trip-time aggregation.
-  
-* `lib` will contain any JavaScript library you use. It currently includes D3.
-
-## Workflow
-
-As you work with your team, you may have issues merging your changes. We recommend you pick one member of the team to be the project manager and deal with merging any pull requests.
-
-Instead of all working directly out of the main branch, you can try adopting a Git branching model for development. See, e.g., [this article by Vincent Driessen](https://nvie.com/posts/a-successful-git-branching-model/).
-
-
-## Grading
-
-Make sure to check these aspects of your work, which are important for every submission:
-
-* Coding was done properly:
-    * Your code was regularly committed and not edited via the GitHub user interface online.
-    * You have clear, commented, and validated code.
-    * Your web page loads properly and looks as expected in the latest Firefox and Chrome browsers.
-    * Any code from other sources (modified or copied straight) is acknowledged.
-
-* Your visualization works as required:
-    * Styles are consistent across views.
-    * None of the visualizations change size or move on the screen as you interact with them.
-    
+* `index.html` contains the dashboard and the project write-up.
+* `css/style.css` contains shared styles, including the MBTA line colors used by
+  every chart. `css/barchart.css`, `css/reliability.css`, and
+  `css/ridership.css` style the individual views.
+* `js/dashboard.js` holds the shared selection state (line and date range) and
+  tells each chart to update. `js/barchart.js`, `js/reliability.js`, and
+  `js/ridership.js` draw Views A, B, and C.
+* `data` contains the source and prepared CSV files.
+* `scripts` contains the data preparation scripts.
+* `files` contains the demo video.
+* `images` contains the dashboard screenshot and design sketches.
+* `lib` contains D3 v7.
+* `favicons` contains the course favicons.

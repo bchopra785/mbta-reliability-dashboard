@@ -1,9 +1,9 @@
-// Ridership timeline chart. Keep chart-specific state inside this IIFE.
 (() => {
+  const rootStyle = getComputedStyle(document.documentElement);
   const colors = {
-    Red: "#DA291C",
-    Orange: "#ED8B00",
-    Blue: "#003DA5"
+    Red: rootStyle.getPropertyValue("--red-line").trim(),
+    Orange: rootStyle.getPropertyValue("--orange-line").trim(),
+    Blue: rootStyle.getPropertyValue("--blue-line").trim()
   };
   const DATA_PATH = "data/ridershipRecovery.csv";
   const VIEW_B_START = new Date(2022, 0, 1);
@@ -249,9 +249,7 @@
         .attr("cx", nearestX)
         .attr("cy", (datum) => y(datum.row.recoveryPct))
         .attr("r", 4)
-        .attr("fill", (datum) => colors[datum.line])
-        .attr("stroke", "#fff")
-        .attr("stroke-width", 1.5);
+        .attr("fill", (datum) => colors[datum.line]);
     };
 
     const handleMouseleave = () => {
