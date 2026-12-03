@@ -4,7 +4,7 @@
   const DATA_PATH = "data/monthlyExcessComponents.csv";
   const CONTAINER = "#bar-chart";
   const LINES = ["Red", "Orange", "Blue"];
-  const COLORS = { Red: "#da291c", Orange: "#ed8b00", Blue: "#003da5" };
+  const COLOR_VARIABLES = { Red: "--red-line", Orange: "--orange-line", Blue: "--blue-line" };
   const DURATION = 500;
 
   const parseDate = d3.timeParse("%Y-%m-%d");
@@ -28,7 +28,7 @@
   /* Helpers */
 
   function lineColor(line) {
-    return COLORS[line];
+    return getComputedStyle(document.documentElement).getPropertyValue(COLOR_VARIABLES[line]).trim();
   }
 
   // Show an element when the condition is true, hide it otherwise

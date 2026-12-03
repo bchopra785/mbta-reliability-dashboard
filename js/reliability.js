@@ -1,8 +1,9 @@
 (() => {
+  const rootStyle = getComputedStyle(document.documentElement);
   const colors = {
-    Red: "#DA291C",
-    Orange: "#ED8B00",
-    Blue: "#003DA5"
+    Red: rootStyle.getPropertyValue("--red-line").trim(),
+    Orange: rootStyle.getPropertyValue("--orange-line").trim(),
+    Blue: rootStyle.getPropertyValue("--blue-line").trim()
   };
   const lineNames = Object.keys(colors);
   const parseDate = d3.timeParse("%Y-%m-%d");

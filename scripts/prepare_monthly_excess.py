@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "delayData.csv"
 OUTPUT = ROOT / "data" / "monthlyExcessComponents.csv"
+MINUTES_OUTPUT = ROOT / "data" / "monthlyExcessTripTime.csv"
 LINES = {"Red", "Orange", "Blue"}
 FIELDS = (
     "est_pax",
@@ -61,7 +62,14 @@ def main():
         for (month, line), values in sorted(totals.items()):
             writer.writerow({"date": month, "line": line, **values})
 
-    print(f"Wrote {len(totals)} monthly line records to {OUTPUT}")
+    with MINUTES_OUTPUT.open("w", newline="", encoding="utf-8") as output:
+        writer = csv.writer(output, lineterminator="\n")
+        writer.writerow(("date", "line", "excess_minutes"))
+        for (month, line), values in sorted(totals.items()):
+            excess = (values["weighted_trip_time"] - values["weighted_bl_trip_time"]) / values["est_pax"]
+            writer.writerow((month, line, f"{excess:.4f}"))
+
+    print(f"Wrote {len(totals)} monthly line records to {OUTPUT} and {MINUTES_OUTPUT}")
 
 
 if __name__ == "__main__":
